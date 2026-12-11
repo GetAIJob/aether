@@ -83,7 +83,7 @@ export default function Atelier() {
 
             <div className="space-y-7 max-w-[34rem]">
               {[
-                'Æther is a premium homepage concept by GrowthSite Lab — an independent studio building innovative, modern websites for brands that want to stand out from their competitors.',
+                'Æther is a premium homepage concept by GrowthSite — an independent studio building innovative, modern websites for brands that want to stand out from their competitors.',
                 'Every concept is considered end-to-end: visual system, motion language, interaction, performance. We treat your homepage as a single crafted artifact — not a template to be filled in.',
                 'We accept a small number of commissions each year. If you are looking for a homepage that genuinely captivates and elevates your brand, please say hello.',
               ].map((p, i) => (
@@ -111,7 +111,7 @@ export default function Atelier() {
             >
               <div>
                 <div className="font-mono text-[10px] tracking-[0.4em] uppercase mb-2" style={{ color: 'rgba(244,241,232,0.45)' }}>Studio</div>
-                <div className="font-display text-xl" style={{ color: '#F4F1E8' }}>GrowthSite Lab</div>
+                <div className="font-display text-xl" style={{ color: '#F4F1E8' }}>GrowthSite</div>
               </div>
               <div>
                 <div className="font-mono text-[10px] tracking-[0.4em] uppercase mb-2" style={{ color: 'rgba(244,241,232,0.45)' }}>Practice</div>
@@ -119,7 +119,7 @@ export default function Atelier() {
               </div>
               <div>
                 <div className="font-mono text-[10px] tracking-[0.4em] uppercase mb-2" style={{ color: 'rgba(244,241,232,0.45)' }}>Based</div>
-                <div className="font-display text-xl" style={{ color: '#F4F1E8' }}>EU · worldwide</div>
+                <div className="font-display text-xl" style={{ color: '#F4F1E8' }}>Remote studio</div>
               </div>
               <div>
                 <div className="font-mono text-[10px] tracking-[0.4em] uppercase mb-2" style={{ color: 'rgba(244,241,232,0.45)' }}>Commissions</div>

@@ -1,18 +1,6 @@
 import { motion } from 'framer-motion'
-import { useState } from 'react'
 
 export default function Closing() {
-  const [copied, setCopied] = useState(false)
-  const email = 'sergiu.manole2@gmail.com'
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(email)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
-    } catch { /* no-op */ }
-  }
-
   return (
     <section id="contact" className="relative py-44 md:py-56 px-8 md:px-14 overflow-hidden">
       {/* soft amber wash */}
@@ -44,7 +32,7 @@ export default function Closing() {
           </h2>
         </motion.div>
 
-        {/* email block */}
+        {/* contact link */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -52,8 +40,10 @@ export default function Closing() {
           transition={{ duration: 1, delay: 0.3, ease: 'easeOut' }}
           className="mt-20 flex flex-col items-center gap-4"
         >
-          <button
-            onClick={copy}
+          <a
+            href="https://risesitelab.com/#contact"
+            target="_blank"
+            rel="noopener"
             data-cursor="pointer"
             className="group relative flex items-center gap-4 px-8 py-5"
             style={{
@@ -62,20 +52,9 @@ export default function Closing() {
             }}
           >
             <span className="font-display text-2xl md:text-3xl" style={{ color: '#F4F1E8', fontWeight: 400 }}>
-              {email}
+              Start a project ↗
             </span>
-            <span className="font-mono text-[10px] tracking-[0.4em] uppercase transition-colors duration-300" style={{ color: copied ? '#D4A574' : 'rgba(244,241,232,0.55)' }}>
-              {copied ? 'Copied' : 'Click to copy'}
-            </span>
-          </button>
-
-          <div className="mt-6 flex items-center gap-6 font-mono text-[10px] tracking-[0.4em] uppercase" style={{ color: 'rgba(244,241,232,0.45)' }}>
-            <a href="https://wa.me/32471725086" className="draw-underline">WhatsApp</a>
-            <span style={{ color: 'rgba(244,241,232,0.2)' }}>·</span>
-            <a href="https://t.me/GrowthSite_Lab" className="draw-underline">Telegram</a>
-            <span style={{ color: 'rgba(244,241,232,0.2)' }}>·</span>
-            <a href="https://risesitelab.com" className="draw-underline">GrowthSite Lab</a>
-          </div>
+          </a>
         </motion.div>
 
         {/* end mark */}

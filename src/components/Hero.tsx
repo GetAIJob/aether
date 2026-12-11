@@ -93,7 +93,7 @@ export default function Hero() {
       {/* bottom-left credit */}
       <div className="absolute bottom-10 left-8 md:left-14 z-10 font-mono text-[10px] tracking-[0.4em] uppercase max-w-[14rem]" style={{ color: 'rgba(244,241,232,0.45)' }}>
         <div>Crafted by</div>
-        <div className="mt-1" style={{ color: 'rgba(244,241,232,0.7)' }}>GrowthSite Lab</div>
+        <div className="mt-1" style={{ color: 'rgba(244,241,232,0.7)' }}>GrowthSite</div>
       </div>
 
       {/* bottom-right credit */}
