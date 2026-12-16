@@ -92,6 +92,9 @@ html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 @keyframes rise { from { opacity: 0.01; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0.01; } to { opacity: 1; } }
 .js .rise { animation: rise 1s ease-out var(--rd, 0s) both; }
+/* transform only: the tagline paints with the first frame (it is the LCP element) */
+@keyframes drift { from { transform: translateY(12px); } to { transform: none; } }
+.js .drift { animation: drift 1s ease-out both; }
 .js .fade { animation: fade 1.4s ease-out var(--rd, 0s) both; }
 @keyframes cue { 0%, 100% { transform: scaleY(0.4); opacity: 0.3; } 50% { transform: scaleY(1); opacity: 0.9; } }
 .cue-line { transform-origin: top; animation: cue 2.4s ease-in-out infinite; }

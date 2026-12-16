@@ -81,7 +81,7 @@ export default function Hero() {
         <h1 id="hero-title" className="fade font-display font-light text-[22vw] md:text-[14vw] lg:text-[11vw] leading-[0.85] tracking-[-0.04em] text-ink">
           <span className="text-amber-gradient">Æ</span>ther
         </h1>
-        <p className="rise hero-legible font-display italic font-normal text-xl md:text-2xl mt-6 max-w-md short:mt-3 short:text-lg text-ink-body" style={delay(0.9)}>
+        <p className="drift hero-legible font-display italic font-normal text-xl md:text-2xl mt-6 max-w-md short:mt-3 short:text-lg text-ink-body">
           Captivate your audience. Elevate your brand.
         </p>
         <div className="rise mt-8 short:mt-4" style={delay(1.2)}>
