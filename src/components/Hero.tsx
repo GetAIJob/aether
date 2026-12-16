@@ -69,22 +69,22 @@ export default function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(circle at 50% 60%, rgba(212,165,116,0.10) 0%, transparent 55%)' }} />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 46% 30% at 50% 52%, rgba(10,9,8,0.55) 0%, rgba(10,9,8,0.4) 55%, transparent 100%)' }} />
 
-      <div className={`${meta} relative z-10 px-6 pt-24 sm:p-0 sm:top-28 sm:left-14`}>
+      <div className={`${meta} relative z-10 px-6 pt-24 short:pt-20 sm:p-0 sm:top-28 sm:left-14`}>
         <div>Æther · MMXXVI</div>
         <div className="mt-1">Premium homepage concept</div>
       </div>
 
-      <div className="hero-copy pointer-events-none relative z-10 flex flex-1 flex-col items-center justify-center px-6 py-8 text-center sm:absolute sm:inset-0 sm:py-0">
-        <p className="rise hero-legible font-mono text-[10px] tracking-[0.3em] sm:tracking-[0.5em] uppercase mb-8 text-ink-body" style={delay(0.2)}>
+      <div className="hero-copy pointer-events-none relative z-10 flex flex-1 flex-col items-center justify-center px-6 py-8 short:py-4 text-center sm:absolute sm:inset-0 sm:py-0">
+        <p className="rise hero-legible font-mono text-[10px] tracking-[0.3em] sm:tracking-[0.5em] uppercase mb-8 short:mb-4 text-ink-body" style={delay(0.2)}>
           — A premium homepage concept —
         </p>
         <h1 id="hero-title" className="fade font-display font-light text-[22vw] md:text-[14vw] lg:text-[11vw] leading-[0.85] tracking-[-0.04em] text-ink">
           <span className="text-amber-gradient">Æ</span>ther
         </h1>
-        <p className="rise hero-legible font-display italic font-normal text-xl md:text-2xl mt-6 max-w-md text-ink-body" style={delay(0.9)}>
+        <p className="rise hero-legible font-display italic font-normal text-xl md:text-2xl mt-6 max-w-md short:mt-3 short:text-lg text-ink-body" style={delay(0.9)}>
           Captivate your audience. Elevate your brand.
         </p>
-        <div className="rise mt-8" style={delay(1.2)}>
+        <div className="rise mt-8 short:mt-4" style={delay(1.2)}>
           <a href="#index" data-cursor="pointer" className="pointer-events-auto flex min-h-11 items-center border border-amber bg-bg/70 px-5 font-mono text-[10px] tracking-[0.3em] sm:tracking-[0.4em] uppercase text-ink">
             Explore the six pillars
           </a>
@@ -96,7 +96,7 @@ export default function Hero() {
         <span className="cue-line h-8 w-px" style={{ background: 'linear-gradient(to bottom, #D4A574, transparent)' }} />
       </div>
 
-      <div className="relative z-10 flex flex-col gap-3 px-6 pb-36 sm:contents">
+      <div className="relative z-10 flex flex-col gap-3 px-6 pb-36 pt-6 short:pt-2 short:gap-1 max-sm:bg-linear-to-b max-sm:from-transparent max-sm:via-bg/80 max-sm:via-20% max-sm:to-bg/60 sm:contents">
         <div className={`${meta} sm:top-28 sm:right-14 sm:text-right`}>
           <div>Six design pillars</div>
           <div className="mt-1">Live preview</div>

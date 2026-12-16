@@ -74,7 +74,7 @@ export default function Nav() {
           style={{ background: 'linear-gradient(to bottom, rgba(10,9,8,0.96) 0%, rgba(10,9,8,0.9) 65%, rgba(10,9,8,0) 100%)' }}
         />
         <div className="relative flex items-center justify-between px-6 md:px-8 lg:px-14 pb-4" style={{ paddingTop: 'max(16px, env(safe-area-inset-top))' }}>
-          <a id="brand" href="#top" className="flex min-h-11 items-center gap-3">
+          <a id="brand" href="#top" className="flex min-h-11 min-w-11 items-center gap-3">
             <span className="font-display text-2xl leading-8 tracking-tight text-ink">Æ</span>
             <span className="font-mono text-[10px] tracking-[0.4em] uppercase text-ink-meta md:max-lg:sr-only">ther / Concept</span>
           </a>

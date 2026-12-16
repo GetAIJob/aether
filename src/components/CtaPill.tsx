@@ -8,7 +8,7 @@ export default function CtaPill() {
   useEffect(() => {
     // Huge top margin: #index keeps "intersecting" once passed, even after a jump.
     const passed = new IntersectionObserver(([e]) => setReached(e.isIntersecting), { rootMargin: '100000px 0px -50% 0px' })
-    const contact = new IntersectionObserver(([e]) => setAtContact(e.isIntersecting))
+    const contact = new IntersectionObserver(([e]) => setAtContact(e.isIntersecting), { rootMargin: '-2px 0px' })
     passed.observe(document.getElementById('index')!)
     contact.observe(document.getElementById('contact')!)
     return () => {
