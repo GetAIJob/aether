@@ -16,7 +16,7 @@ Forget standard, boring templates. ÆTHER is built for brands that refuse to ble
 
 ## Stack
 
-- Vite 5 + React 18 + TypeScript (strict), pre-rendered to static HTML
+- Vite 8 + React 18 + TypeScript (strict), pre-rendered to static HTML
 - Tailwind CSS v4 (CSS-first `@theme`)
 - React Three Fiber + three.js, bloom via `@react-three/postprocessing` on desktop
 - GSAP + ScrollTrigger, Lenis smooth scroll on fine pointers

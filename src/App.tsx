@@ -4,7 +4,8 @@ import Nav from '@/components/Nav'
 import Hero from '@/components/Hero'
 import Manifesto from '@/components/Manifesto'
 import IndexOfStudies from '@/components/IndexOfStudies'
-import FeaturedStudy from '@/components/FeaturedStudy'
+import PillarStudy from '@/components/PillarStudy'
+import { pillarStudies } from '@/data/pillarStudies'
 import Atelier from '@/components/Atelier'
 import Closing from '@/components/Closing'
 import AboutBuild from '@/components/AboutBuild'
@@ -29,7 +30,9 @@ export default function App() {
         <Hero />
         <Manifesto />
         <IndexOfStudies />
-        <FeaturedStudy />
+        {pillarStudies.map((s, i) => (
+          <PillarStudy key={s.numeral} study={s} section={i + 3} />
+        ))}
         <Atelier />
         <Closing />
       </main>

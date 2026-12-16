@@ -29,7 +29,7 @@ export default function Atelier() {
     <section id="atelier" aria-labelledby="atelier-title" className="relative py-28 md:py-44 px-6 md:px-14">
       <div className="max-w-[88rem] mx-auto">
         <div className={`${label} flex items-baseline justify-between gap-4 mb-12 md:mb-20`}>
-          <p>§ 04 — Atelier</p>
+          <p>§ 09 — Atelier</p>
           <p className="text-right">Behind the concept</p>
         </div>
 

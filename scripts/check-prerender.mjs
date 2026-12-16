@@ -13,10 +13,12 @@ const pillars = [...studies.matchAll(/(?:title|caption): '([^']+)'/g)].map((m) =
 if (pillars.length !== 12) fails.push(`expected 6 pillar titles + 6 captions, found ${pillars.length}`)
 const need = [
   ...pillars, 'Æther', 'Captivate your audience. Elevate your brand.', 'Forget standard, boring templates.',
-  'Six pillars, one experience.', 'Motion is not decoration', 'From the first hero reveal', 'The result reads as genuinely cinematic',
-  'Every concept is considered end-to-end', "let's talk.", 'Start a project', 'Premium homepage concept · MMXXVI',
+  'Six pillars, one experience.', 'Every concept is considered end-to-end', "let's talk.", 'Start a project', 'Premium homepage concept · MMXXVI',
   'About this build', 'Set in Fraunces', 'Built by', 'GrowthSite portfolio demo',
 ]
+const sections = readFileSync(new URL('../src/data/pillarStudies.ts', import.meta.url), 'utf8')
+need.push(...[...sections.matchAll(/^      '([^']{60,})',$/gm)].map((m) => m[1]))
+for (const n of ['i', 'ii', 'iii', 'iv', 'v', 'vi']) if (!body.includes(`id="study-${n}"`)) fails.push(`missing section study-${n}`)
 // whitespace-insensitive: headings are split across spans and line breaks
 for (const s of need) if (!flat(text).includes(flat(s))) fails.push(`missing text: ${s}`)
 if ((body.match(/<h1[\s>]/g) || []).length !== 1) fails.push('H1 count != 1')

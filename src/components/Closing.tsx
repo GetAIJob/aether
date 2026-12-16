@@ -9,7 +9,7 @@ export default function Closing() {
 
       <div className="max-w-[80rem] mx-auto relative z-10">
         <div className={`${label} flex items-baseline justify-between gap-4 mb-16 md:mb-24`}>
-          <p>§ 05 — Begin</p>
+          <p>§ 10 — Begin</p>
           <p className="text-right">Your homepage, elevated</p>
         </div>
 

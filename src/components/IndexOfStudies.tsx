@@ -5,9 +5,9 @@ import Arrow from './Arrow'
 const layout = ['md:col-span-7', 'md:col-span-5 md:mt-24', 'md:col-span-4', 'md:col-span-8 md:mt-12', 'md:col-span-7', 'md:col-span-5 md:mt-16']
 const label = 'font-mono text-[10px] tracking-[0.4em] uppercase text-ink-meta'
 
-function Pillar({ s, linked }: { s: Study; linked: boolean }) {
-  const body = (
-    <>
+function Pillar({ s }: { s: Study }) {
+  return (
+    <a href={`#study-${s.numeral.toLowerCase()}`} data-cursor="pointer" className="block">
       <div className="card relative aspect-[5/4] overflow-hidden">
         <div aria-hidden="true" className="card-num absolute inset-0 flex items-center justify-center font-display font-light text-[14rem] lg:text-[22rem] leading-none select-none">{s.numeral}</div>
         <div aria-hidden="true" className="card-glow absolute inset-0" />
@@ -16,23 +16,16 @@ function Pillar({ s, linked }: { s: Study; linked: boolean }) {
             <div className={`${label} mb-2`}>Pillar · {s.numeral} · {s.year}</div>
             <h3 className="font-display font-normal text-xl md:text-2xl leading-tight text-ink">{s.title}</h3>
           </div>
-          {linked && (
             <span className="whitespace-nowrap font-mono text-[10px] tracking-[0.3em] uppercase text-amber">
               Read the study<Arrow d="down" />
             </span>
-          )}
         </div>
       </div>
       <div className="mt-6 grid grid-cols-3 gap-4">
         <p className="col-span-2 font-display italic font-light text-base md:text-lg leading-relaxed text-ink-strong">{s.caption}</p>
         <span className={`${label} text-right pt-1`}>{s.medium}</span>
       </div>
-    </>
-  )
-  return linked ? (
-    <a href="#study-ii" data-cursor="pointer" className="block">{body}</a>
-  ) : (
-    <article>{body}</article>
+    </a>
   )
 }
 
@@ -59,7 +52,7 @@ export default function IndexOfStudies() {
         <ul className="grid grid-cols-12 gap-x-6 gap-y-12">
           {studies.map((s, i) => (
             <li key={s.numeral} data-reveal style={{ '--rd': `${0.04 * i}s` } as CSSProperties} className={`pillar col-span-12 ${layout[i]}`}>
-              <Pillar s={s} linked={s.numeral === 'II'} />
+              <Pillar s={s} />
             </li>
           ))}
         </ul>
