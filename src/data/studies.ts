@@ -11,7 +11,7 @@ export const studies: Study[] = [
   {
     numeral: 'I',
     title: 'High-end aesthetics',
-    caption: 'A sophisticated dark UI with gold and indigo accents for an instantly premium feel.',
+    caption: 'A warm, dark interface with amber accents for an instantly premium feel.',
     year: 'MMXXVI',
     medium: 'Visual system',
     excerpt: 'The first impression is a design decision. Æther is built so yours is unforgettable.',
@@ -43,7 +43,7 @@ export const studies: Study[] = [
   {
     numeral: 'V',
     title: 'Flawless usability',
-    caption: 'Beneath the creative, Awwwards-level visuals — a clean, intuitive layout.',
+    caption: 'Beneath the cinematic visuals — a clean, intuitive layout.',
     year: 'MMXXVI',
     medium: 'UX architecture',
     excerpt: 'Beauty that is easy to use. Visitors feel guided, never lost.',

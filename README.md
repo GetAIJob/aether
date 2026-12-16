@@ -10,30 +10,32 @@ Forget standard, boring templates. ÆTHER is built for brands that refuse to ble
 
 **Key design highlights:**
 
-- **High-end aesthetics** — a sophisticated dark UI with gold and indigo accents for a premium feel
+- **High-end aesthetics** — a warm, dark UI with amber accents for a premium feel
 - **Cinematic motion** — smooth transitions and reactive micro-interactions that keep users scrolling
-- **Flawless usability** — beneath the Awwwards-level visuals, a clean, intuitive layout that is easy to navigate
+- **Flawless usability** — beneath the cinematic visuals, a clean, intuitive layout that is easy to navigate
 
 ## Stack
 
-- Vite + React 18 + TypeScript (strict)
+- Vite 5 + React 18 + TypeScript (strict), pre-rendered to static HTML
 - Tailwind CSS v4 (CSS-first `@theme`)
-- React Three Fiber + Drei + Postprocessing (Bloom, Vignette)
-- Framer Motion + GSAP
-- Lenis smooth scroll
+- React Three Fiber + three.js, bloom via `@react-three/postprocessing` on desktop
+- GSAP + ScrollTrigger, Lenis smooth scroll on fine pointers
+- Self-hosted Fraunces and JetBrains Mono (SIL OFL)
 
 ## Develop
 
 ```bash
-npm install --legacy-peer-deps
-npm run dev
+npm ci
+npm run dev        # ?tier=high|low forces a GPU tier in dev
 ```
 
 ## Deploy
 
 ```bash
-npm run build
-# Deploy dist/ to Cloudflare Pages
+npm run build      # includes the prerender and palette gates
+npx wrangler pages deploy dist --project-name=aether --branch=main
 ```
 
-By GrowthSite Lab · MMXXVI
+Contact: https://risesitelab.com/#contact
+
+By GrowthSite · MMXXVI

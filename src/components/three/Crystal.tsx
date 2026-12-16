@@ -1,99 +1,94 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import type { MousePosition } from '@/hooks/useMousePosition'
+import { heroExit, pointer } from '@/lib/pointer'
+import { palette } from '@/lib/palette'
 
-interface Props {
-  mouse: MousePosition
-}
+const STILL_T = 4.2
 
-export function Crystal({ mouse }: Props) {
+export function Crystal({ high, still, narrow }: { high: boolean; still: boolean; narrow: boolean }) {
+  const scrollRef = useRef<THREE.Group>(null)
   const groupRef = useRef<THREE.Group>(null)
   const innerRef = useRef<THREE.Mesh>(null)
   const wireRef = useRef<THREE.Mesh>(null)
-  const wireOuterRef = useRef<THREE.Mesh>(null)
+  const outerRef = useRef<THREE.Mesh>(null)
   const coreRef = useRef<THREE.Mesh>(null)
+  const lightRef = useRef<THREE.PointLight>(null)
+  // own clock: R3F resets elapsedTime when frameloop switches, this resumes without a jump
+  const clock = useRef(0)
+  const kindle = useRef(0)
 
-  useFrame((state) => {
-    if (!groupRef.current) return
-    const t = state.clock.getElapsedTime()
+  useFrame((state, delta) => {
+    const group = groupRef.current!
+    const core = coreRef.current!.material as THREE.MeshStandardMaterial
+    clock.current += Math.min(delta, 0.05)
+    const t = still ? STILL_T : clock.current
+    const p = still ? 0 : heroExit.value
 
-    groupRef.current.rotation.y +=
-      (mouse.normalizedX * 0.45 + t * 0.06 - groupRef.current.rotation.y) * 0.04
-    groupRef.current.rotation.x +=
-      (-mouse.normalizedY * 0.25 + Math.sin(t * 0.3) * 0.08 - groupRef.current.rotation.x) * 0.04
+    state.camera.position.z = 5.2 + 1.2 * p
+    scrollRef.current!.rotation.y = high ? 0.6 * p : 0
 
-    if (innerRef.current) {
-      innerRef.current.rotation.x = t * 0.18
-      innerRef.current.rotation.y = -t * 0.12
+    if (still) {
+      group.rotation.set(0.18, 0.62, 0)
+    } else {
+      group.rotation.y += (pointer.nx * 0.45 + t * 0.06 - group.rotation.y) * 0.04
+      group.rotation.x += (-pointer.ny * 0.25 + Math.sin(t * 0.3) * 0.08 - group.rotation.x) * 0.04
     }
-    if (wireRef.current) {
-      wireRef.current.rotation.x = -t * 0.07
-      wireRef.current.rotation.z = t * 0.05
-      const mat = wireRef.current.material as THREE.MeshBasicMaterial
-      mat.opacity = 0.22 + Math.sin(t * 1.1) * 0.08
-    }
-    if (wireOuterRef.current) {
-      wireOuterRef.current.rotation.y = t * 0.05
-      wireOuterRef.current.rotation.x = -t * 0.03
-    }
-    if (coreRef.current) {
-      const mat = coreRef.current.material as THREE.MeshStandardMaterial
-      mat.emissiveIntensity = 1.2 + Math.sin(t * 1.5) * 0.5
+    innerRef.current!.rotation.set(t * 0.18, -t * 0.12, 0)
+    wireRef.current!.rotation.set(-t * 0.07, 0, t * 0.05)
+    ;(wireRef.current!.material as THREE.MeshBasicMaterial).opacity = 0.22 + Math.sin(t * 1.1) * 0.08
+    outerRef.current!.rotation.set(-t * 0.03, t * 0.05, 0)
+
+    kindle.current += (pointer.speed - kindle.current) * 0.08
+    pointer.speed *= 0.92
+    const dim = high ? 1 - 0.6 * p : 1
+    const base = high ? 1.2 + Math.sin(t * 1.5) * 0.5 + Math.min(0.6, kindle.current * 1.5) : 0.6 + Math.sin(t * 1.5) * 0.15
+    core.emissiveIntensity = still ? (high ? 1.4 : 0.6) : base * dim
+
+    const light = lightRef.current!
+    light.intensity = (high ? 1.4 : 0.9) * dim
+    if (!still && high) {
+      light.position.x += (pointer.nx * 2.2 - light.position.x) * 0.05
+      light.position.y += (pointer.ny * 1.6 - light.position.y) * 0.05
     }
   })
 
   return (
-    <group ref={groupRef}>
-      {/* outer wireframe halo — large icosahedron */}
-      <mesh ref={wireOuterRef}>
-        <icosahedronGeometry args={[1.85, 1]} />
-        <meshBasicMaterial color="#D4A574" wireframe transparent opacity={0.16} />
-      </mesh>
-
-      {/* mid wireframe */}
-      <mesh ref={wireRef}>
-        <octahedronGeometry args={[1.2, 2]} />
-        <meshBasicMaterial color="#E8C9A0" wireframe transparent opacity={0.22} />
-      </mesh>
-
-      {/* refracting solid (physical material — works without HDR env) */}
-      <mesh ref={innerRef}>
-        <octahedronGeometry args={[0.95, 3]} />
-        <meshPhysicalMaterial
-          color="#F4E1C2"
-          metalness={0.1}
-          roughness={0.05}
-          transmission={0.85}
-          thickness={1.6}
-          ior={1.45}
-          clearcoat={1}
-          clearcoatRoughness={0.05}
-          attenuationColor="#D4A574"
-          attenuationDistance={2.5}
-          transparent
-          opacity={0.9}
-        />
-      </mesh>
-
-      {/* inner glow core */}
-      <mesh ref={coreRef}>
-        <sphereGeometry args={[0.42, 32, 32]} />
-        <meshStandardMaterial
-          color="#F4E1C2"
-          emissive="#D4A574"
-          emissiveIntensity={1.2}
-          transparent
-          opacity={0.85}
-        />
-      </mesh>
+    <group ref={scrollRef} position={[0, narrow ? -0.25 : 0, 0]}>
+      <pointLight ref={lightRef} position={[0, 0, 2]} color={palette.amberSoft} />
+      <group ref={groupRef}>
+        <mesh ref={outerRef}>
+          <icosahedronGeometry args={[1.85, 1]} />
+          <meshBasicMaterial color={palette.amber} wireframe transparent opacity={0.16} />
+        </mesh>
+        <mesh ref={wireRef}>
+          <octahedronGeometry args={[1.2, 2]} />
+          <meshBasicMaterial color={palette.amberSoft} wireframe transparent opacity={0.22} />
+        </mesh>
+        <mesh ref={innerRef}>
+          <octahedronGeometry args={[0.95, 3]} />
+          {high ? (
+            <meshPhysicalMaterial color={palette.crystal} metalness={0.1} roughness={0.05} transmission={0.85} thickness={1.6} ior={1.45} clearcoat={1} clearcoatRoughness={0.05} attenuationColor={palette.amber} attenuationDistance={2.5} transparent opacity={0.9} />
+          ) : (
+            // no transmission pass on coarse pointers; see-through so the core still reads
+            <meshPhysicalMaterial color={palette.crystal} metalness={0.1} roughness={0.15} clearcoat={1} clearcoatRoughness={0.05} emissive={palette.amber} emissiveIntensity={0.12} transparent opacity={0.3} depthWrite={false} />
+          )}
+        </mesh>
+        <mesh ref={coreRef}>
+          <sphereGeometry args={[0.42, 32, 32]} />
+          <meshStandardMaterial color={high ? palette.crystal : palette.amber} emissive={palette.amber} emissiveIntensity={1.2} transparent opacity={high ? 0.85 : 0.45} />
+        </mesh>
+      </group>
     </group>
   )
 }
 
-interface ParticleProps { count?: number }
-export function DustField({ count = 280 }: ParticleProps) {
+interface DustProps { count: number; every: number; still: boolean; color?: string; size?: number }
+
+export function DustField({ count, every, still, color = palette.amber, size = 0.018 }: DustProps) {
   const pointsRef = useRef<THREE.Points>(null)
+  const frame = useRef(0)
+  const clock = useRef(0)
 
   const { positions, speeds } = useMemo(() => {
     const positions = new Float32Array(count * 3)
@@ -102,7 +97,7 @@ export function DustField({ count = 280 }: ParticleProps) {
       const r = 2.4 + Math.random() * 4.5
       const phi = Math.acos(2 * Math.random() - 1)
       const theta = Math.random() * Math.PI * 2
-      positions[i * 3]     = r * Math.sin(phi) * Math.cos(theta)
+      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta)
       positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta)
       positions[i * 3 + 2] = r * Math.cos(phi)
       speeds[i] = 0.05 + Math.random() * 0.18
@@ -110,16 +105,18 @@ export function DustField({ count = 280 }: ParticleProps) {
     return { positions, speeds }
   }, [count])
 
-  useFrame((state) => {
-    if (!pointsRef.current) return
-    const t = state.clock.getElapsedTime()
-    const arr = pointsRef.current.geometry.attributes.position.array as Float32Array
+  useFrame((_, delta) => {
+    if (still || frame.current++ % every) return
+    clock.current += Math.min(delta, 0.05) * every
+    const t = clock.current
+    const attr = pointsRef.current!.geometry.attributes.position
+    const arr = attr.array as Float32Array
     for (let i = 0; i < count; i++) {
-      arr[i * 3 + 1] += Math.sin(t * speeds[i] + i) * 0.0018
-      arr[i * 3]     += Math.cos(t * speeds[i] * 0.7 + i) * 0.0012
+      arr[i * 3 + 1] += Math.sin(t * speeds[i] + i) * 0.0018 * every
+      arr[i * 3] += Math.cos(t * speeds[i] * 0.7 + i) * 0.0012 * every
     }
-    pointsRef.current.geometry.attributes.position.needsUpdate = true
-    pointsRef.current.rotation.y = t * 0.012
+    attr.needsUpdate = true
+    pointsRef.current!.rotation.y = t * 0.012
   })
 
   return (
@@ -127,30 +124,23 @@ export function DustField({ count = 280 }: ParticleProps) {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial
-        color="#D4A574"
-        size={0.018}
-        transparent
-        opacity={0.7}
-        depthWrite={false}
-        blending={THREE.AdditiveBlending}
-      />
+      <pointsMaterial color={color} size={size} transparent opacity={0.7} depthWrite={false} blending={THREE.AdditiveBlending} />
     </points>
   )
 }
 
-export function LightBeam() {
+export function LightBeam({ still }: { still: boolean }) {
   const ref = useRef<THREE.Mesh>(null)
-  useFrame((state) => {
-    if (!ref.current) return
-    const t = state.clock.getElapsedTime()
-    const mat = ref.current.material as THREE.MeshBasicMaterial
-    mat.opacity = 0.04 + Math.sin(t * 0.6) * 0.02
+  const clock = useRef(0)
+  useFrame((_, delta) => {
+    clock.current += Math.min(delta, 0.05)
+    const mat = ref.current!.material as THREE.MeshBasicMaterial
+    mat.opacity = still ? 0.05 : 0.04 + Math.sin(clock.current * 0.6) * 0.02
   })
   return (
     <mesh ref={ref} position={[0, 2.4, -1.5]} rotation={[Math.PI, 0, 0]}>
       <coneGeometry args={[2.2, 7, 32, 1, true]} />
-      <meshBasicMaterial color="#E8C9A0" transparent opacity={0.05} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
+      <meshBasicMaterial color={palette.amberSoft} transparent opacity={0.05} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
     </mesh>
   )
 }
